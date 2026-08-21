@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srinivasan R | AI/ML Engineer & Developer Portfolio</title>
+    <meta name="description" content="AI/ML Engineer and Developer portfolio of Srinivasan R. Specializing in Deep Learning, Computer Vision, Predictive Modeling, and NLP.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar-container">
+        <div class="navbar-content">
+            <a href="#home" class="logo">Srinivasan<span>.</span></a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <!-- Scale AI Interactive Canvas Grid Background -->
+        <canvas id="hero-grid-canvas"></canvas>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">Welcome to my Portfolio</span>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="highlight">Srinivasan R</span>
+                </h1>
+                <h2 class="hero-subtitle">
+                    AI/ML Solutions for <span id="typed-role" class="role-text">Real Problems</span><span class="cursor">|</span>
+                </h2>
+                <p class="hero-description">
+                    Pursuing B.E. in Computer Science (AI & ML) at Sri Eshwar College of Engineering. I build intelligent computer vision pipelines, localized AI solutions, and highly accurate predictive systems that bridge software and hardware.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="orbit-stage">
+                    <!-- Dynamic Glowing Connections Grid -->
+                    <svg class="orbit-pipelines" viewBox="0 0 600 600">
+                        <path id="pipe-0" class="pipe-line" d="M 300 300 L 0 0" />
+                        <path id="pipe-1" class="pipe-line" d="M 300 300 L 0 0" />
+                        <path id="pipe-2" class="pipe-line" d="M 300 300 L 0 0" />
+                        <path id="pipe-3" class="pipe-line" d="M 300 300 L 0 0" />
+                        
+                        <!-- Dynamic pulse circles traveling along paths -->
+                        <circle r="4" class="pipe-pulse" id="pulse-0" fill="var(--white)"></circle>
+                        <circle r="4" class="pipe-pulse" id="pulse-1" fill="var(--white)"></circle>
+                        <circle r="4" class="pipe-pulse" id="pulse-2" fill="var(--white)"></circle>
+                        <circle r="4" class="pipe-pulse" id="pulse-3" fill="var(--white)"></circle>
+                    </svg>
+
+                    <!-- Central Mockup Node (Scale AI Exploded View) -->
+                    <div class="illustration-frame central-node exploded-container">
+                        <!-- SVG overlay for dynamic connecting lines -->
+                        <svg class="exploded-connections" id="exploded-svg"></svg>
+                        
+                        <!-- Back Plate (Wireframe Grid) -->
+                        <div class="exploded-layer back-plate" id="layer-back">
+                            <div class="layer-inner">
+                                <div class="wireframe-grid"></div>
+                                <div class="glow-core"></div>
+                                <div class="marker tl" id="m-back-tl"></div>
+                                <div class="marker tr" id="m-back-tr"></div>
+                                <div class="marker bl" id="m-back-bl"></div>
+                                <div class="marker br" id="m-back-br"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Middle Plate (Original Tablet Bezel & Illustration) -->
+                        <div class="exploded-layer middle-plate" id="layer-middle">
+                            <div class="tablet-bezel">
+                                <div class="camera-lens"></div>
+                                <div class="illustration-container">
+                                    <img src="assets/developer_illustration.png" alt="Srinivasan R Developer Illustration" class="dev-img">
+                                </div>
+                            </div>
+                            <div class="marker tl" id="m-middle-tl"></div>
+                            <div class="marker tr" id="m-middle-tr"></div>
+                            <div class="marker bl" id="m-middle-bl"></div>
+                            <div class="marker br" id="m-middle-br"></div>
+                        </div>
+                        
+                        <!-- Front Plate (AI Face Detection & Bounding Box) -->
+                        <div class="exploded-layer front-plate" id="layer-front">
+                            <div class="layer-inner glass-ui">
+                                <div class="face-bounding-box">
+                                    <span class="bbox-label">AI Engineer [99.8%]</span>
+                                </div>
+                                <div class="stats-panel">
+                                    <div class="stat-line"><span>MODEL:</span><span>ResNet-50</span></div>
+                                    <div class="stat-line"><span>ACCURACY:</span><span>99.4%</span></div>
+                                    <div class="stat-line"><span>LATENCY:</span><span>14ms</span></div>
+                                </div>
+                                <div class="code-panel">
+                                    <code>import tensorflow as tf
+model = tf.keras.models.load()</code>
+                                </div>
+                                <div class="marker tl" id="m-front-tl"></div>
+                                <div class="marker tr" id="m-front-tr"></div>
+                                <div class="marker bl" id="m-front-bl"></div>
+                                <div class="marker br" id="m-front-br"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orbiting Nodes (Pill-shaped/Glassmorphic Node Cards) -->
+                    <div class="orbit-node" id="node-0" onclick="openProjectModal('parkinson')">
+                        <div class="node-icon"><i class="fa-solid fa-virus"></i></div>
+                        <div class="node-info-text">
+                            <h4>Parkinson's AI</h4>
+                            <span>CNN Preprocessing</span>
+                        </div>
+                    </div>
+                    <div class="orbit-node" id="node-1" onclick="openProjectModal('mitra')">
+                        <div class="node-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <div class="node-info-text">
+                            <h4>Mitra Welfare</h4>
+                            <span>OCR Chatbot</span>
+                        </div>
+                    </div>
+                    <div class="orbit-node" id="node-2" onclick="openProjectModal('aquaplastix')">
+                        <div class="node-icon"><i class="fa-solid fa-microscope"></i></div>
+                        <div class="node-info-text">
+                            <h4>Aquaplastix</h4>
+                            <span>Fluorescence IoT</span>
+                        </div>
+                    </div>
+                    <div class="orbit-node" id="node-3" onclick="document.querySelector('#about').scrollIntoView({behavior: 'smooth'})">
+                        <div class="node-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="node-info-text">
+                            <h4>CSE (AIML)</h4>
+                            <span>Sri Eshwar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.58,26.78,162,45,246,67.34,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="sub-header">Who I Am</span>
+                <h2 class="main-header">About Me</h2>
+                <div class="header-underline"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-info">
+                    <h3 class="about-title">Pioneering solutions in Artificial Intelligence and Machine Learning</h3>
+                    <p class="about-text">
+                        I am currently pursuing a **B.E. in Computer Science and Engineering (AI & ML)** at **Sri Eshwar College of Engineering** (CGPA: 7.52, Batch 2024-2028). I thrive at the intersection of complex algorithms and real-world impact.
+                    </p>
+                    <p class="about-text">
+                        My expertise spans developing automated diagnostic frameworks, localized natural language tools, and low-cost environmental detection systems. I enjoy solving algorithmic challenges and translating academic concepts into functional, high-performance systems.
+                    </p>
+                    
+                    <div class="education-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2024 - 2028</span>
+                            <h4 class="timeline-title">B.E. CSE (Artificial Intelligence & Machine Learning)</h4>
+                            <p class="timeline-org">Sri Eshwar College of Engineering | CGPA: 7.52</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2022 - 2024</span>
+                            <h4 class="timeline-title">Higher Secondary Certificate (HSC)</h4>
+                            <p class="timeline-org">Vivek Vidyalaya Matric Higher Sec School | Score: 73.5%</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2021 - 2022</span>
+                            <h4 class="timeline-title">Secondary School Leaving Certificate (SSLC)</h4>
+                            <p class="timeline-org">Vivek Vidyalaya Matric Higher Sec School | Score: 66.8%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-profiles">
+                    <div class="profile-card">
+                        <div class="profile-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3>SkillRack Profiles</h3>
+                            <p class="stats">500+ Problems Solved</p>
+                            <span class="badge">2 Certificates Earned</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-icon">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3>LeetCode Profile</h3>
+                            <p class="stats">75+ Problems Solved</p>
+                            <span class="badge">Active Solver</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlights-box">
+                        <h3>Coding Competency</h3>
+                        <p>Strong foundations in analysis of time and space complexity, data structures, and object-oriented paradigms in multiple modern languages.</p>
+                        <div class="social-links-about">
+                            <a href="https://github.com" target="_blank" class="about-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            <a href="https://linkedin.com" target="_blank" class="about-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="sub-header">My Expertise</span>
+                <h2 class="main-header">Skills & Technologies</h2>
+                <div class="header-underline"></div>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Skill Category 1 -->
+                <div class="skills-card">
+                    <div class="skills-card-header">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <h3>Programming & Web</h3>
+                    </div>
+                    <div class="skills-list">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="skills-card">
+                    <div class="skills-card-header">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <h3>Data Analytics & Visualization</h3>
+                    </div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Matplotlib</span>
+                        <span class="skill-tag">Seaborn</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 3 -->
+                <div class="skills-card">
+                    <div class="skills-card-header">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Predictive Modeling</h3>
+                    </div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">Linear & Logistic Regression</span>
+                        <span class="skill-tag">Ridge & Lasso</span>
+                        <span class="skill-tag">Random Forest</span>
+                        <span class="skill-tag">SVM</span>
+                        <span class="skill-tag">XGBoost</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 4 -->
+                <div class="skills-card">
+                    <div class="skills-card-header">
+                        <i class="fa-solid fa-microchip"></i>
+                        <h3>Advanced AI & Architecture</h3>
+                    </div>
+                    <div class="skills-list">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Keras</span>
+                        <span class="skill-tag">CNN</span>
+                        <span class="skill-tag">RNN & LSTM</span>
+                        <span class="skill-tag">Transformers</span>
+                        <span class="skill-tag">RAG System</span>
+                        <span class="skill-tag">Langchain</span>
+                        <span class="skill-tag">Langgraph</span>
+                        <span class="skill-tag">MCP Server</span>
+                        <span class="skill-tag">Guardrails</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="sub-header">Featured Works</span>
+                <h2 class="main-header">Projects</h2>
+                <div class="header-underline"></div>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image-placeholder red-grad">
+                        <i class="fa-solid fa-virus"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-year">2025</span>
+                        <h3 class="project-title">Parkinson's Disease Prediction</h3>
+                        <p class="project-summary">Computer vision pipeline designed to analyze drawing inputs to detect markers of Parkinson's disease using convolutional neural networks.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>CNN</span>
+                            <span>OpenCV</span>
+                            <span>TensorFlow</span>
+                        </div>
+                        <button class="btn btn-project-detail" onclick="openProjectModal('parkinson')">View Project Details</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image-placeholder dark-grad">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-year">2026</span>
+                        <h3 class="project-title">Mitra: Localized AI Welfare Portal</h3>
+                        <p class="project-summary">An automated eligibility-checking portal translating complex scheme criteria into local Indian languages, powered by chatbots and OCR scanning.</p>
+                        <div class="project-tech">
+                            <span>NLP</span>
+                            <span>Translation APIs</span>
+                            <span>OCR</span>
+                            <span>LLMs</span>
+                        </div>
+                        <button class="btn btn-project-detail" onclick="openProjectModal('mitra')">View Project Details</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image-placeholder red-grad-light">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-year">2026</span>
+                        <h3 class="project-title">Aquaplastix: AI Microplastic Detection</h3>
+                        <p class="project-summary">A low-cost, portable hardware-software device implementing optical fluorescence imaging to recognize microplastics in under 5 minutes.</p>
+                        <div class="project-tech">
+                            <span>Raspberry Pi</span>
+                            <span>OpenCV</span>
+                            <span>CNN</span>
+                            <span>Embedded</span>
+                        </div>
+                        <button class="btn btn-project-detail" onclick="openProjectModal('aquaplastix')">View Project Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Certifications Section -->
+    <section id="achievements" class="achievements-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="sub-header">Milestones & Qualifications</span>
+                <h2 class="main-header">Achievements & Certifications</h2>
+                <div class="header-underline"></div>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Achievements Column -->
+                <div class="achieve-col">
+                    <h3 class="column-title"><i class="fa-solid fa-trophy"></i> Key Achievements</h3>
+                    
+                    <div class="card-timeline">
+                        <div class="card-timeline-item">
+                            <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="card-body">
+                                <span class="card-year">2025</span>
+                                <h4>AI-Concave Hackathon Winner</h4>
+                                <p class="card-place">Kongu College of Engineering</p>
+                                <p class="card-desc">Fitted recommendation systems in a intensive 24-hour challenge, winning a cash prize of Rs. 10,000 alongside technical networking.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-timeline-item">
+                            <div class="card-icon"><i class="fa-solid fa-ranking-star"></i></div>
+                            <div class="card-body">
+                                <span class="card-year">2026</span>
+                                <h4>National Cluster Finalist</h4>
+                                <p class="card-place">PALS Innowah!</p>
+                                <p class="card-desc">Identified among top projects from 300+ teams nationwide for edge AI and optical sensing innovations.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-timeline-item">
+                            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="card-body">
+                                <span class="card-year">2026</span>
+                                <h4>AI for Bharath - Top 50 Selection</h4>
+                                <p class="card-place">National Level</p>
+                                <p class="card-desc">Selected among 50 teams nationwide to proceed to implementation phase on projects serving national needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications Column -->
+                <div class="certify-col">
+                    <h3 class="column-title"><i class="fa-solid fa-award"></i> Certifications</h3>
+                    
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <div class="cert-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="cert-details">
+                                <h4>IBM Beginner Course</h4>
+                                <p>Data Structures & Algorithms</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-icon-box"><i class="fa-solid fa-building-columns"></i></div>
+                            <div class="cert-details">
+                                <h4>IIT-Bombay Spoken Tutorial</h4>
+                                <p>Completion certificate in C++</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-icon-box"><i class="fa-solid fa-building-columns"></i></div>
+                            <div class="cert-details">
+                                <h4>IIT-Bombay Spoken Tutorial</h4>
+                                <p>Completion certificate in C</p>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="cert-details">
+                                <h4>HTML & Java Introduction</h4>
+                                <p>Core software fundamentals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="sub-header">Get In Touch</span>
+                <h2 class="main-header">Contact Me</h2>
+                <div class="header-underline"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-details-box">
+                    <div class="details-desc">
+                        <h3>Let's talk about your next AI project!</h3>
+                        <p>I am eager to contribute to research teams, web agencies, or AI development projects. Drop a message or reach out via email/phone.</p>
+                    </div>
+
+                    <div class="contact-info-list">
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span>Call Me</span>
+                                <a href="tel:+919500428793">+91 95004 28793</a>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email Me</span>
+                                <a href="mailto:srinivasan.r2024aiml@sece.ac.in">srinivasan.r2024aiml@sece.ac.in</a>
+                                <br>
+                                <a href="mailto:srinivasanrj2006@gmail.com">srinivasanrj2006@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span>Location</span>
+                                <p>Coimbatore, Tamil Nadu, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-networks">
+                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-box">
+                    <form id="portfolio-contact-form" action="https://formsubmit.co/srinivasanrj2006@gmail.com" method="POST" onsubmit="handleFormSubmit(event)">
+                        <div class="input-group">
+                            <input type="text" id="name" name="name" required placeholder=" ">
+                            <label for="name">Your Name</label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <input type="email" id="email" name="email" required placeholder=" ">
+                            <label for="email">Your Email</label>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" id="subject" name="subject" required placeholder=" ">
+                            <label for="subject">Subject</label>
+                        </div>
+
+                        <div class="input-group">
+                            <textarea id="message" name="message" required rows="5" placeholder=" "></textarea>
+                            <label for="message">Message Details</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        <div id="form-success-msg" class="form-feedback hidden">
+                            <i class="fa-solid fa-circle-check"></i> Message sent successfully! I'll get back to you shortly.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Srinivasan R. All rights reserved.</p>
+            <p>Designed with <i class="fa-solid fa-heart" style="color: var(--primary);"></i> matching custom developer layout.</p>
+        </div>
+    </footer>
+
+    <!-- Project Modals Container -->
+    <div id="project-modal-overlay" class="modal-overlay hidden" onclick="closeProjectModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+            <div id="modal-content-area">
+                <!-- Dynamically loaded project content -->
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
