@@ -180,14 +180,12 @@ const projectDetails = {
     mitra: {
         title: "Mitra: Localized AI Welfare Portal",
         year: "2026",
-        github: "https://github.com/Srinivasanrj/mitra-voice-assistant",
-        tech: ["Python", "NLP", "Translation APIs", "OCR", "LLMs", "Sarvam.ai", "RAG", "Qdrant", "AWS Lambda", "DynamoDB"],
+        tech: ["Python", "NLP", "Translation APIs", "OCR", "LLMs", "Sarvam.ai"],
         description: "A comprehensive civic-tech platform aiming to bridge information gaps for Indian citizens. It localizes welfare scheme materials and details into native Indian languages, easing onboarding using AI scanning and translation services.",
         bullets: [
             "Developed an AI portal to help Indian citizens find and check eligibility for government welfare schemes in their native languages.",
             "Built a localized conversational chatbot that simplifies complex scheme criteria into easy, interactive queries.",
-            "Engineered an intelligent OCR document scanner that automatically extracts user details to auto-fill application forms.",
-            "Voice-first version (AI for Bharat Hackathon): serverless pipeline on AWS Lambda and API Gateway with Sarvam AI speech-to-text/text-to-speech, RAG over 500+ government schemes using Qdrant vector search, and DynamoDB session memory for multi-turn, code-mixed Indic conversations."
+            "Engineered an intelligent OCR document scanner that automatically extracts user details to auto-fill application forms."
         ]
     },
     aquaplastix: {
@@ -238,6 +236,19 @@ const projectDetails = {
             "Fine-tuned PP-OCRv4 (SVTR-LCNet) via progressive transfer learning on the IIIT MozHI dataset.",
             "Cut Character Error Rate 14.4x, from 29.6% to 2.05%.",
             "Reached 92.5% word accuracy on 9,747 unseen test records."
+        ]
+    },
+    mitravoice: {
+        title: "MITRA: Multilingual Voice AI Agent for Government Scheme Discovery",
+        year: "Feb 2026",
+        github: "https://github.com/Srinivasanrj/mitra-voice-assistant",
+        tech: ["Python", "AWS Lambda", "API Gateway", "DynamoDB", "React", "Sarvam AI (ASR/TTS)", "Docker", "Qdrant"],
+        description: "A voice-first assistant, built for the AI for Bharat Hackathon, that lets citizens ask about government schemes in their own language and get clear answers grounded in real scheme data.",
+        bullets: [
+            "Architected a serverless Voice AI pipeline on AWS Lambda and API Gateway, designed around cold-start latency and stateless functions.",
+            "Integrated Sarvam AI speech-to-text and text-to-speech for real-time, code-mixed Indic speech across 22+ Indian languages.",
+            "Built RAG-based semantic retrieval over 500+ government schemes with Qdrant vector search to ground answers and reduce hallucination.",
+            "Added DynamoDB session persistence for multi-turn conversation context."
         ]
     }
 };
