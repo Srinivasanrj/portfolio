@@ -37,7 +37,7 @@ navLinkItems.forEach(item => {
 /* ==========================================
    TYPING ANIMATION (HERO ROLE)
    ========================================== */
-const roles = ["AI/ML Engineer", "Data Scientist", "Predictive Modeler", "Python Developer"];
+const roles = ["AI/ML Engineer", "Agentic AI Developer", "Data Scientist", "Computer Vision Engineer", "Python Developer"];
 let roleIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -180,12 +180,14 @@ const projectDetails = {
     mitra: {
         title: "Mitra: Localized AI Welfare Portal",
         year: "2026",
-        tech: ["Python", "NLP", "Translation APIs", "OCR", "LLMs", "Sarvam.ai"],
+        github: "https://github.com/Srinivasanrj/mitra-voice-assistant",
+        tech: ["Python", "NLP", "Translation APIs", "OCR", "LLMs", "Sarvam.ai", "RAG", "Qdrant", "AWS Lambda", "DynamoDB"],
         description: "A comprehensive civic-tech platform aiming to bridge information gaps for Indian citizens. It localizes welfare scheme materials and details into native Indian languages, easing onboarding using AI scanning and translation services.",
         bullets: [
             "Developed an AI portal to help Indian citizens find and check eligibility for government welfare schemes in their native languages.",
             "Built a localized conversational chatbot that simplifies complex scheme criteria into easy, interactive queries.",
-            "Engineered an intelligent OCR document scanner that automatically extracts user details to auto-fill application forms."
+            "Engineered an intelligent OCR document scanner that automatically extracts user details to auto-fill application forms.",
+            "Voice-first version (AI for Bharat Hackathon): serverless pipeline on AWS Lambda and API Gateway with Sarvam AI speech-to-text/text-to-speech, RAG over 500+ government schemes using Qdrant vector search, and DynamoDB session memory for multi-turn, code-mixed Indic conversations."
         ]
     },
     aquaplastix: {
@@ -196,7 +198,46 @@ const projectDetails = {
         bullets: [
             "Designed a handheld, low-cost device for real-time detection of microplastics in water samples.",
             "Implemented UV/LED-based optical fluorescence imaging and dual-stage filtration for particle capture and verification.",
-            "Enabled on-site analysis in under 5 minutes, delivering a portable, battery-powered solution (~15,000 INR) without the need for expensive FTIR/Raman methods."
+            "Enabled on-site analysis in under 5 minutes, delivering a portable, battery-powered solution (~15,000 INR) without the need for expensive FTIR/Raman methods.",
+            "Fine-tuned ResNet-50 with CLAHE preprocessing and 5-fold cross-validation to classify LDPE, PE, PHA and PS particles, improving accuracy from 89% to 92% (87% precision, 85% F1-score); patent filed."
+        ]
+    },
+    sutra: {
+        title: "Sutra: Offline Terminal AI Coding Agent on Local LLMs",
+        year: "Oct 2026",
+        github: "https://github.com/Srinivasanrj/sutra",
+        tech: ["Python", "Ollama (Qwen3)", "httpx", "Rich", "prompt-toolkit", "Pytest", "uv"],
+        description: "A terminal AI coding agent, in the style of modern AI coding assistants, that runs entirely on a local LLM through Ollama. No API keys, no cost, works offline, and is tuned to run well on a laptop CPU.",
+        bullets: [
+            "Implemented an agentic tool-calling loop with 6 tools (read, list, search, edit, write, shell): the model calls tools, sees the results and keeps going until the task is done.",
+            "Built a permission system that shows a diff for every file change and asks before every shell command, plus a workspace sandbox that blocks access outside the project folder.",
+            "Added a plan mode where write tools are hidden from the model and blocked in code until the user approves the plan, which then becomes a live to-do list.",
+            "Added persistent project memory and small-model safeguards for malformed tool calls, covered by 40 Pytest tests."
+        ]
+    },
+    ksp: {
+        title: "KSP Sentinel AI: Real-Time Crime Analytics & Multi-Agent Intelligence Command",
+        year: "Sep 2026",
+        github: "https://github.com/suryaprabhaP/drishti_final",
+        tech: ["Python", "Flask", "React 19", "SQLite", "DBSCAN", "Chart.js", "Leaflet", "Zoho Catalyst", "Groq", "Gemini"],
+        description: "A unified crime intelligence platform for Karnataka Police investigators, built as a team project, that answers natural-language questions over FIR data through specialized AI agents.",
+        bullets: [
+            "Built a 7-agent orchestration system with a multi-signal intent router that directs 9 query types to specialized agents.",
+            "DBSCAN for geospatial hotspot clustering, BFS multi-hop traversal for syndicate network-link analysis, and Retrieval-Augmented Generation for forensic document querying.",
+            "Dynamic SQL-driven chart generation over 2,500+ FIR records across 36 districts.",
+            "Validated end-to-end with a 5-dimension evaluation framework: contract fidelity, spatial accuracy, session isolation, multi-turn coherence and concurrency."
+        ]
+    },
+    indicocr: {
+        title: "IndicOCR: Fine-Tuned PP-OCRv4 for Indic Document Intelligence",
+        year: "Jul 2026",
+        github: "https://github.com/CH3MLON/OCR_testing",
+        tech: ["Python", "PaddleOCR", "PaddlePaddle-GPU", "SVTR-LCNet", "PyTorch", "CUDA", "Colab"],
+        description: "An Indic OCR pipeline for digitizing degraded documents, built for the BHASHINI Hackathon to replace stock OCR engines that scored 59% Character Error Rate.",
+        bullets: [
+            "Fine-tuned PP-OCRv4 (SVTR-LCNet) via progressive transfer learning on the IIIT MozHI dataset.",
+            "Cut Character Error Rate 14.4x, from 29.6% to 2.05%.",
+            "Reached 92.5% word accuracy on 9,747 unseen test records."
         ]
     }
 };
@@ -227,6 +268,7 @@ function openProjectModal(projectId) {
             <ul class="modal-bullet-list">
                 ${bulletList}
             </ul>
+            ${data.github ? `<a href="${data.github}" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:1rem;display:inline-flex;gap:.5rem;align-items:center"><i class="fa-brands fa-github"></i> View on GitHub</a>` : ''}
         </div>
     `;
 
