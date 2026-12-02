@@ -218,20 +218,42 @@ section{padding:72px 0}
 .pipe span{font-family:var(--f-mono);font-size:10.5px;padding:4px 8px;border-radius:7px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
 .pipe em{color:var(--muted);font-style:normal;font-size:11px}
 
-/* EARLIER PROJECTS */
-.more{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
-.more-head{display:flex;justify-content:space-between;margin-bottom:20px}
-.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.mp:hover{transform:translateY(-6px);border-color:var(--accent)}
-.mp-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.mp-top .mono{font-size:10.5px}
-.mp h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:18px}
-.mp p{color:var(--ink-2);font-size:14.5px;margin-top:10px;line-height:1.5}
-.mp ul{list-style:none;margin-top:12px;display:grid;gap:6px}
-.mp li{display:flex;gap:8px;color:var(--muted);font-size:13.5px;line-height:1.45}
-.mp li::before{content:"→";color:var(--accent);flex:none}
-.mp .tags{margin-top:auto;padding-top:18px}
+/* visual: spiral (Parkinson's) */
+.v-spiral{background:linear-gradient(var(--surface),var(--surface-2))}
+.v-spiral svg{position:absolute;inset:0;width:100%;height:100%}
+.sp-draw{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 2.4s cubic-bezier(.3,.6,.2,1)}
+.v-spiral.in .sp-draw{stroke-dashoffset:0}
+.v-spiral .sp-in{left:18px;top:18px}
+.v-spiral .sp-in .q{font-size:13px;margin-top:4px;color:var(--ink)}
+.v-spiral .sp-out{right:18px;bottom:18px;width:min(230px,58%)}
+.sp-row{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;font-size:12px;margin-top:8px}
+.sp-row .track2{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.sp-row .fill{height:100%;border-radius:999px;background:var(--muted);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.sp-row.best .fill{background:var(--accent)}
+.sp-row.best span{color:var(--accent);font-weight:600}
+
+/* visual: microscope (Aquaplastix) */
+.v-micro{background:var(--term);border-color:var(--term)}
+.scope{position:absolute;left:50%;top:50%;width:min(230px,58%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,hsl(222,30%,18%),hsl(222,30%,8%));box-shadow:0 0 0 10px hsl(222,24%,14%),0 0 0 11px hsl(222,20%,24%),0 0 60px hsla(356,85%,53%,.25);overflow:hidden}
+.scope i{position:absolute;border-radius:50%;background:var(--accent-light);box-shadow:0 0 10px var(--accent);animation:drift 6s ease-in-out infinite}
+.scope i.f{background:#7cc4ff;box-shadow:0 0 10px #7cc4ff}
+.scope i.box{outline:1.5px solid var(--accent);outline-offset:5px}
+@keyframes drift{50%{transform:translate(6px,-8px)}}
+.v-micro .panel{background:hsl(222,24%,14%);border-color:hsl(222,20%,22%);color:var(--term-ink)}
+.v-micro .panel .mono{color:hsl(222,12%,62%)}
+.v-micro .mi-cls{left:18px;top:18px}
+.cls{display:flex;gap:6px;margin-top:8px}
+.cls span{font-family:var(--f-mono);font-size:10.5px;padding:3px 7px;border-radius:6px;background:hsl(222,20%,20%);color:hsl(222,12%,70%)}
+.cls span.on{background:var(--accent);color:#fff}
+.v-micro .mi-acc{right:18px;bottom:18px}
+.acc{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.acc s{font-family:var(--f-display);font-size:24px;color:hsl(222,12%,55%)}
+.acc em{font-style:normal;color:hsl(222,12%,55%)}
+.acc b{font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1;color:var(--accent-light)}
+.mi-acc small{font-size:11px;color:hsl(222,12%,62%)}
+.badge-r{position:absolute;left:18px;bottom:18px;font-family:var(--f-mono);font-size:11px;color:var(--accent-light);border:1px solid hsla(356,85%,53%,.4);background:hsla(356,85%,53%,.12);padding:5px 10px;border-radius:8px}
+@media (max-width:620px){.badge-r{display:none}}
 
 /* EXPERIENCE */
 .xp{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:34px 0;border-top:1px solid var(--line)}
@@ -407,7 +429,6 @@ section{padding:72px 0}
   .proj.flip .visual{order:0}
   .how,.about{grid-template-columns:1fr}
   .trophies{grid-template-columns:1fr 1fr}
-  .more-grid{grid-template-columns:1fr}
   .proof-row{grid-template-columns:1fr 1fr}
   .certs-card{grid-column:1/-1}
   .how .sec-head{position:static}
@@ -517,7 +538,7 @@ section{padding:72px 0}
   <div class="wrap">
     <div class="sec-head rv">
       <h2 data-bg="Projects"><span class="n">01 /</span>Selected <em>work</em></h2>
-      <p>Four featured builds from my resume, followed by my earlier projects.</p>
+      <p>Six builds, from a laptop-only coding agent to a handheld microplastic detector.</p>
     </div>
 
     <!-- Sutra -->
@@ -622,45 +643,57 @@ section{padding:72px 0}
       </div>
     </article>
 
-    <!-- Earlier projects -->
-    <div class="more">
-      <div class="more-head rv"><span class="mono">Earlier projects</span><span class="mono">05 – 07</span></div>
-      <div class="more-grid">
-        <article class="mp rv">
-          <div class="mp-top"><span class="mono">05 / Computer Vision · Healthcare</span><span class="yr">2025</span></div>
-          <h3>Parkinson's Disease Prediction</h3>
-          <p>A computer vision pipeline that analyses wave and spiral drawings uploaded by patients to detect early markers of Parkinson's disease.</p>
+    <!-- Parkinson's -->
+    <article class="proj rv">
+      <div class="proj-meta mono"><span>05 / Computer Vision · Healthcare AI</span><span class="r">Academic project · 2025</span></div>
+      <div class="proj-body">
+        <div class="visual v-spiral">
+          <svg viewBox="0 0 400 275" aria-hidden="true">
+            <path class="sp-guide" d="M200 137 m0 0"/>
+            <path id="spiral" class="sp-draw" d=""/>
+          </svg>
+          <div class="panel sp-in"><span class="mono">Input</span><div class="q">Spiral &amp; wave drawings</div></div>
+          <div class="panel sp-out"><span class="mono">CNN prediction</span>
+            <div class="sp-row"><span>Healthy</span><div class="track2"><div class="fill" data-w="28"></div></div></div>
+            <div class="sp-row best"><span>Parkinson's</span><div class="track2"><div class="fill" data-w="72"></div></div></div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <h3>Parkinson's Prediction<small>CNN pipeline that reads hand-drawn spirals and waves</small></h3>
+          <p>Tremors show up in how a person draws. This pipeline looks at a patient's spiral or wave drawing and flags early signs of Parkinson's disease.</p>
           <ul>
             <li>End-to-end pipeline: upload a drawing image, get a Parkinson's prediction</li>
-            <li>CNN trained to pick up micro-tremors in wave and spiral drawing datasets</li>
-            <li>OpenCV preprocessing to resize, normalise and condition inputs for inference</li>
+            <li>Convolutional neural network trained to pick up micro-tremors in spiral and wave datasets</li>
+            <li>OpenCV preprocessing to resize, normalise and condition every image before inference</li>
           </ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">TensorFlow</span></div>
-        </article>
-        <article class="mp rv">
-          <div class="mp-top"><span class="mono">06 / NLP · Civic Tech</span><span class="yr">2026</span></div>
-          <h3>Mitra: Localized AI Welfare Portal</h3>
-          <p>An eligibility-checking portal that translates complex welfare scheme criteria into local Indian languages, powered by chatbots and OCR scanning.</p>
-          <ul>
-            <li>Helps citizens find and check eligibility for government schemes in their native language</li>
-            <li>Conversational chatbot that turns scheme criteria into simple, interactive questions</li>
-            <li>OCR document scanner that extracts user details to auto-fill application forms</li>
-          </ul>
-          <div class="tags"><span class="tag">NLP</span><span class="tag">Translation APIs</span><span class="tag">OCR</span><span class="tag">LLMs</span><span class="tag">Sarvam.ai</span></div>
-        </article>
-        <article class="mp rv">
-          <div class="mp-top"><span class="mono">07 / Edge AI · Optical Sensing</span><span class="yr">2026</span></div>
-          <h3>Aquaplastix: AI Microplastic Detection</h3>
-          <p>A low-cost, portable hardware-software device that uses optical fluorescence imaging to recognise microplastics in water in under 5 minutes.</p>
-          <ul>
-            <li>Handheld, battery-powered device (~₹15,000) instead of costly FTIR/Raman methods</li>
-            <li>UV/LED fluorescence imaging with dual-stage filtration for particle capture</li>
-            <li>Fine-tuned ResNet-50 with CLAHE and 5-fold cross-validation: 89% → 92% accuracy (87% precision, 85% F1); patent filed</li>
-          </ul>
-          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">OpenCV</span><span class="tag">ResNet-50</span><span class="tag">TensorFlow</span><span class="tag">Embedded</span></div>
-        </article>
+          <div class="tags"><span class="tag">Python</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">TensorFlow</span><span class="tag">Deep Learning</span></div>
+        </div>
       </div>
-    </div>
+    </article>
+
+    <!-- Aquaplastix -->
+    <article class="proj flip rv">
+      <div class="proj-meta mono"><span>06 / Edge AI · Optical Sensing</span><span class="r">PALS Innowah finalist · Patent filed · 2026</span></div>
+      <div class="proj-body">
+        <div class="visual v-micro">
+          <div class="scope" id="scope"></div>
+          <div class="panel mi-cls"><span class="mono">Particle type</span>
+            <div class="cls"><span class="on">PE</span><span>LDPE</span><span>PHA</span><span>PS</span></div></div>
+          <div class="panel mi-acc"><span class="mono">ResNet-50 accuracy</span><div class="acc"><s>89%</s><em>→</em><b>92%</b></div><small>87% precision · 85% F1</small></div>
+          <span class="badge-r">● under 5 min · ~₹15K device</span>
+        </div>
+        <div class="proj-text">
+          <h3>Aquaplastix<small>Portable AI microplastic detector for water samples</small></h3>
+          <p>Lab tests for microplastics need FTIR or Raman machines. Aquaplastix does it on a battery-powered handheld device in under five minutes.</p>
+          <ul>
+            <li>UV/LED fluorescence imaging with dual-stage filtration to capture and verify particles on a Raspberry Pi</li>
+            <li>Fine-tuned ResNet-50 with CLAHE preprocessing and 5-fold cross-validation to classify LDPE, PE, PHA and PS</li>
+            <li>Accuracy raised from 89% to 92% (87% precision, 85% F1-score); patent filed</li>
+          </ul>
+          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">ResNet-50</span><span class="tag">TensorFlow</span><span class="tag">OpenCV</span><span class="tag">Roboflow</span><span class="tag">Embedded</span></div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1092,6 +1125,19 @@ section{padding:72px 0}
   // re-measure once fonts and the photo have loaded
   window.addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+</script>
+<script>
+  // earlier-project visuals: Parkinson's spiral and Aquaplastix particles
+  (function(){
+    const sp=document.getElementById('spiral');
+    if(sp){let d='';const cx=205,cy=138;for(let t=0;t<=6*Math.PI;t+=.08){const r=4+5.6*t+Math.sin(t*9)*2;const x=cx+r*Math.cos(t),y=cy+r*Math.sin(t)*.92;d+=(t?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+      sp.setAttribute('d',d);sp.style.setProperty('--len',Math.ceil(sp.getTotalLength()))}
+    const sc=document.getElementById('scope');
+    if(sc){const pts=[[22,30,9,''],[58,24,6,'f'],[70,58,11,'box'],[34,66,7,'f'],[48,44,5,''],[78,36,4,''],[26,52,4,'f'],[60,78,6,'']];
+      sc.innerHTML=pts.map((p,i)=>`<i class="${p[3]}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]}px;animation-delay:-${i*.7}s"></i>`).join('')}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill[data-w]').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.35});
+    document.querySelectorAll('.v-spiral,.v-micro').forEach(v=>io.observe(v));
+  })();
 </script>
 </body>
 </html>
